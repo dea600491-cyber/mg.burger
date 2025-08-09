@@ -966,30 +966,44 @@
             return;
           }
           
-          const fullName = document.getElementById('fullName').value;
-          const phoneNumber = document.getElementById('phoneNumber').value;
-          const address = document.getElementById('address').value;
-          const notes = document.getElementById('notes').value;
+          // الحصول على قيم الحقول
+          const fullName = document.getElementById('fullName').value.trim();
+          const phoneNumber = document.getElementById('phoneNumber').value.trim();
+          const address = document.getElementById('address').value.trim();
+          const notes = document.getElementById('notes').value.trim();
           const branch = document.getElementById('branch').value;
+          
+          // فحص الحقول المطلوبة
+          if (!fullName || !phoneNumber || !address || !branch) {
+            alert('يرجى ملء جميع الحقول المطلوبة (*)');
+            return;
+          }
+          
+          // فحص صحة رقم الهاتف
+          const cleanPhone = phoneNumber.replace(/\s/g, '');
+          if (cleanPhone.length < 10) {
+            alert('يرجى إدخال رقم هاتف صحيح (10 أرقام على الأقل)');
+            return;
+          }
+          
           const branchSelect = document.getElementById('branch');
           const branchName = branchSelect.options[branchSelect.selectedIndex].text;
           
-          // تم نقل بناء النص إلى cleanOrderText
-          
-          var phone = branch; // استخدام رقم الفرع المختار
-          // إزالة أي علامات + أو مسافات من الرقم
-          phone = phone.replace(/[+\s]/g, '');
+          // معالجة رقم الفرع للواتساب
+          let whatsappPhone = branch;
+          whatsappPhone = whatsappPhone.replace(/[+\s]/g, '');
           
           // التأكد من أن الرقم يبدأ بـ 964
-          if (!phone.startsWith('964')) {
-            phone = '964' + phone.replace(/^0+/, '');
+          if (!whatsappPhone.startsWith('964')) {
+            whatsappPhone = '964' + whatsappPhone.replace(/^0+/, '');
           }
           
-          console.log('رقم الهاتف النهائي:', phone);
+          console.log('رقم الفرع للواتساب:', whatsappPhone);
+          console.log('رقم هاتف العميل:', phoneNumber);
           console.log('عدد الأطباق في الطلب:', cart.length);
           console.log('محتوى السلة:', cart);
           
-          // بناء النص بطريقة بسيطة
+          // بناء رسالة الطلب
           let messageParts = [];
           
           messageParts.push('🍔 *طلب جديد من الموقع* 🍔');
@@ -999,7 +1013,7 @@
           messageParts.push('الهاتف: ' + phoneNumber);
           messageParts.push('العنوان: ' + address);
           
-          if(notes && notes.trim() !== '') {
+          if(notes) {
             messageParts.push('ملاحظات: ' + notes);
           }
           
@@ -1007,7 +1021,7 @@
           messageParts.push('');
           messageParts.push('🛒 *الطلبات:*');
           
-          // إضافة الطلبات مع حساب الكمية
+          // حساب كميات الأطباق
           let dishCounts = {};
           cart.forEach(dish => {
             dishCounts[dish] = (dishCounts[dish] || 0) + 1;
@@ -1027,23 +1041,34 @@
           messageParts.push('📊 *إجمالي عدد الأطباق:* ' + cart.length);
           messageParts.push('⏰ *وقت الطلب:* ' + new Date().toLocaleString('ar-EG'));
           
-          let cleanOrderText = messageParts.join('%0A');
+          // تجميع الرسالة
+          let orderMessage = messageParts.join('\n');
           
           console.log('أجزاء الرسالة:', messageParts);
-          console.log('نص الطلب النظيف:', cleanOrderText);
-          console.log('طول النص النظيف:', cleanOrderText.length);
+          console.log('نص الطلب:', orderMessage);
           
-          // ترميز النص للرابط
-          const encodedText = encodeURIComponent(cleanOrderText);
-          var url = 'https://wa.me/' + phone + '?text=' + encodedText;
-          console.log('رابط واتساب:', url);
-          window.open(url, '_blank');
-          
-          // إفراغ السلة وإغلاق النافذة
-          console.log('تم إرسال الطلب بنجاح!');
-          cart = [];
-          updateCart();
-          closeOrderForm();
+          try {
+            // ترميز النص للرابط
+            const encodedText = encodeURIComponent(orderMessage);
+            const whatsappUrl = 'https://wa.me/' + whatsappPhone + '?text=' + encodedText;
+            
+            console.log('رابط واتساب:', whatsappUrl);
+            
+            // فتح واتساب
+            window.open(whatsappUrl, '_blank');
+            
+            // رسالة نجاح
+            alert('تم إرسال الطلب بنجاح! 🎉\nسيتم فتح واتساب تلقائياً');
+            
+            // إفراغ السلة وإغلاق النافذة
+            cart = [];
+            updateCart();
+            closeOrderForm();
+            
+          } catch (error) {
+            console.error('خطأ في إرسال الطلب:', error);
+            alert('حدث خطأ في إرسال الطلب. يرجى المحاولة مرة أخرى.');
+          }
         }
         
         // دوال جديدة للتعامل مع السلة في الهاتف
