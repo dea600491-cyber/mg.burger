@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>تذوق أشهى الأطباق</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      background: #fff;
+      margin: 0;
+      padding: 0;
+      color: #2d1a1a;
+    }
+    header {
+      background: linear-gradient(90deg, #d32f2f 60%, #b71c1c 100%);
+      color: #fff;
+      padding: 40px 0 25px 0;
+      text-align: center;
+      border-bottom-left-radius: 50px;
+      border-bottom-right-radius: 50px;
+      box-shadow: 0 4px 16px #0002;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .logo {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 2px 12px #d32f2f55;
+      border: 4px solid #fff;
+      background: #fff;
+    }
+    .restaurant-name {
+      font-size: 2.8em;
+      font-weight: bold;
+      letter-spacing: 2px;
+      color: #fff;
+      text-shadow: 0 2px 8px #b71c1c99;
+    }
+    header p {
+      margin: 10px 0 0 0;
+      font-size: 1.2em;
+      color: #fffde7;
+    }
+    .menu {
+      max-width: 1200px;
+      margin: 50px auto;
+      background: #fff;
+      border-radius: 30px;
+      box-shadow: 0 2px 16px #d32f2f11;
+      padding: 60px 40px 40px 40px;
+    }
+    .section {
+      margin-bottom: 50px;
+    }
+    .section:last-child {
+      margin-bottom: 0;
+    }
+    .section-title {
+      font-size: 2em;
+      color: #d32f2f;
+      margin-bottom: 25px;
+      border-right: 7px solid #d32f2f;
+      padding-right: 18px;
+      font-weight: bold;
+      background: #fff;
+      border-radius: 12px;
+      display: inline-block;
+    }
+    .dishes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px 20px;
+    }
+    .dish {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 1px 6px #d32f2f11;
+      width: 270px;
+      flex: 1 1 270px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 12px 16px 12px;
+      transition: transform 0.2s;
+      border: 1.5px solid #f3e0e0;
+    }
+    .dish:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 4px 16px #d32f2f33;
+      border-color: #d32f2f;
+    }
+    .dish-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px #d32f2f11;
+    }
+    .dish-name {
+      font-size: 1.2em;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #d32f2f;
+      text-align: center;
+    }
+    .dish-desc {
+      color: #7c6f57;
+      font-size: 1em;
+      margin-bottom: 10px;
+      text-align: center;
+      min-height: 38px;
+    }
+    .dish-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      margin-top: auto;
+    }
+    .dish-price {
+      color: #fff;
+      font-weight: bold;
+      font-size: 1.15em;
+      background: #d32f2f;
+      border-radius: 8px;
+      padding: 4px 14px;
+      box-shadow: 0 1px 4px #d32f2f22;
+    }
+    @media (max-width: 900px) {
+      .menu {
+        padding: 20px 15px;
+        margin: 30px auto;
+      }
+      .dishes {
+        gap: 20px 15px;
+      }
+      .dish {
+        width: calc(50% - 10px);
+        min-width: 0;
+      }
+    }
+    @media (max-width: 600px) {
+      .menu {
+        padding: 15px 10px;
+        margin: 20px auto;
+        border-radius: 20px;
+      }
+      .section-title {
+        font-size: 1.4em;
+        padding-right: 12px;
+        margin-bottom: 20px;
+      }
+      .dish {
+        padding: 15px 10px;
+        width: 100%;
+        margin-bottom: 15px;
+      }
+      .dish-img {
+        height: 140px;
+      }
+      .header-content {
+        flex-direction: column;
+        gap: 15px;
+      }
+      .restaurant-name {
+        font-size: 1.8em;
+      }
+      .logo {
+        width: 70px;
+        height: 70px;
+      }
+      header {
+        padding: 30px 0 20px 0;
+      }
+      /* تحسين سلة الطلبات للهاتف */
+      #cart {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        top: auto;
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+        color: #fff;
+        box-shadow: 0 6px 25px rgba(211, 47, 47, 0.5);
+        z-index: 1000;
+        border: 3px solid #fff;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        animation: cartPulse 2s infinite;
+      }
+      #cart:hover {
+        transform: scale(1.1);
+        box-shadow: 0 8px 30px rgba(211, 47, 47, 0.6);
+      }
+      #cart:active {
+        transform: scale(0.95);
+      }
+      @keyframes cartPulse {
+        0%, 100% { box-shadow: 0 6px 25px rgba(211, 47, 47, 0.5); }
+        50% { box-shadow: 0 6px 25px rgba(211, 47, 47, 0.8); }
+      }
+      #cart h3 {
+        display: none;
+      }
+      #cart-items {
+        display: none;
+      }
+      #send-whatsapp {
+        display: none;
+      }
+      #cart-count {
+        background: #fff;
+        color: #d32f2f;
+        border-radius: 50%;
+        width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1em;
+        font-weight: bold;
+        margin: 0;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        position: absolute;
+        top: -5px;
+        right: -5px;
+      }
+      /* إضافة زر عائم لإظهار السلة */
+      #cart::before {
+        content: "🛒";
+        font-size: 1.8em;
+        margin-bottom: 2px;
+      }
+      /* تحسين نموذج الطلب للهاتف */
+      #orderModal > div {
+        width: 95%;
+        max-width: 400px;
+        padding: 25px;
+        border-radius: 20px;
+        max-height: 90vh;
+        margin: 20px;
+      }
+      /* تحسينات إضافية للسلة المنبثقة */
+      #mobileCartModal button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 20px rgba(37,211,102,0.4);
+      }
+      #mobileCartModal button:active {
+        transform: scale(0.98);
+      }
+      #mobile-cart-items button:hover {
+        transform: scale(1.1);
+        box-shadow: 0 4px 12px rgba(255,68,68,0.4);
+      }
+      #mobile-cart-items button:active {
+        transform: scale(0.95);
+      }
+      /* تحسينات أزرار نموذج الطلب */
+      #orderModal button:hover {
+        transform: scale(1.02);
+        box-shadow: 0 6px 20px rgba(37,211,102,0.4);
+      }
+      #orderModal button:active {
+        transform: scale(0.98);
+      }
+      #orderModal button[type="button"]:hover {
+        box-shadow: 0 6px 20px rgba(108,117,125,0.4);
+      }
+      /* تحسينات الحقول في النموذج */
+      #orderModal input:focus,
+      #orderModal textarea:focus,
+      #orderModal select:focus {
+        outline: none;
+        border-color: #d32f2f;
+        box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.1);
+        background: #fff;
+      }
+      #orderModal h2 {
+        font-size: 1.4em;
+      }
+      #orderModal input,
+      #orderModal textarea,
+      #orderModal select {
+        padding: 15px;
+        font-size: 1.1em;
+      }
+      #orderModal button {
+        padding: 15px;
+        font-size: 1.1em;
+      }
+      /* تحسينات إضافية للنموذج */
+      #orderModal label {
+        color: #495057;
+        font-weight: 600;
+      }
+      #orderModal input::placeholder,
+      #orderModal textarea::placeholder {
+        color: #adb5bd;
+      }
+      
+      /* تحسينات حقل الهاتف للهاتف */
+      #orderModal input[type="tel"] {
+        font-size: 1.2em !important;
+        letter-spacing: 1px;
+      }
+      
+      #orderModal input[type="tel"]::placeholder {
+        font-size: 1em;
+        color: #adb5bd;
+      }
+      
+      /* تحسين أيقونة الهاتف للهاتف */
+      #phoneIcon {
+        font-size: 1.3em !important;
+      }
+      /* تحسين الأطباق الصغيرة للهاتف */
+      .section > div {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+        justify-content: flex-start !important;
+      }
+      .section > div > div {
+        width: calc(50% - 5px) !important;
+        margin-bottom: 15px !important;
+        margin-left: 0 !important;
+        padding: 12px 8px !important;
+        min-height: 140px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+      }
+      .section > div > div img {
+        width: 55px !important;
+        height: 55px !important;
+        margin-bottom: 8px !important;
+      }
+      .section > div > div > div:first-of-type {
+        font-size: 0.9em !important;
+        font-weight: bold !important;
+        margin-bottom: 5px !important;
+        line-height: 1.2 !important;
+      }
+      .section > div > div > div:nth-of-type(2) {
+        font-size: 0.75em !important;
+        min-height: 45px !important;
+        line-height: 1.3 !important;
+        margin-bottom: 8px !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        display: -webkit-box !important;
+        -webkit-line-clamp: 3 !important;
+        -webkit-box-orient: vertical !important;
+      }
+      .section > div > div span {
+        font-size: 0.9em !important;
+        padding: 4px 10px !important;
+        font-weight: bold !important;
+      }
+      .section > div > div button {
+        width: 28px !important;
+        height: 28px !important;
+        font-size: 1.2em !important;
+        top: 5px !important;
+        left: 5px !important;
+        cursor: pointer !important;
+        transition: all 0.2s ease !important;
+      }
+      .section > div > div button:hover {
+        background: #b71c1c !important;
+        transform: scale(1.1) !important;
+      }
+      .section > div > div button:active {
+        transform: scale(0.95) !important;
+      }
+    }
+          @media (max-width: 400px) {
+        .section > div > div {
+          width: 100% !important;
+          margin-left: 0 !important;
+        }
+        .restaurant-name {
+          font-size: 1.5em;
+        }
+        .logo {
+          width: 60px;
+          height: 60px;
+        }
+        /* تحسين الروابط الاجتماعية للهاتف الصغير */
+        header > div:last-child {
+          gap: 15px !important;
+        }
+        header > div:last-child a {
+          width: 70px !important;
+          height: 70px !important;
+        }
+        header > div:last-child a > div:first-child {
+          font-size: 1.5em !important;
+        }
+        header > div:last-child a > div:last-child {
+          font-size: 0.7em !important;
+        }
+      }
+  </style>
+</head>
+<body>
+  <header>
+          <div class="header-content">
+        <img class="logo" src="https://i.ibb.co/V0bqp8DD/514537813-17848817124504994-2813474889349396569-n-1.jpg" alt="لوجو مطعم MJ">
+        <span class="restaurant-name">تذوق أشهى الأطباق</span>
+      </div>
+      
+      <!-- روابط التواصل الاجتماعي -->
+      <div style="display:flex;justify-content:center;gap:25px;margin-top:25px;">
+        <a href="https://www.instagram.com/mjburger.iq?utm_source=ig_web_button_share_sheet&igsh=eXRkMmI1Zmxic3Vs" target="_blank" style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:80px;height:80px;background:linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);color:#fff;border-radius:15px;text-decoration:none;font-weight:bold;box-shadow:0 6px 20px rgba(220,39,67,0.3);transition:all 0.3s ease;border:2px solid rgba(255,255,255,0.2);" onmouseover="this.style.transform='scale(1.1) rotate(2deg)';this.style.boxShadow='0 8px 25px rgba(220,39,67,0.4)'" onmouseout="this.style.transform='scale(1) rotate(0deg)';this.style.boxShadow='0 6px 20px rgba(220,39,67,0.3)'">
+          <div style="font-size:2em;margin-bottom:5px;">📸</div>
+          <div style="font-size:0.8em;text-align:center;">@mjburger.iq</div>
+        </a>
+        
+        <a href="https://wa.me/9647779395304" target="_blank" style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:80px;height:80px;background:#25d366;color:#fff;border-radius:15px;text-decoration:none;font-weight:bold;box-shadow:0 6px 20px rgba(37,211,102,0.3);transition:all 0.3s ease;border:2px solid rgba(255,255,255,0.2);" onmouseover="this.style.transform='scale(1.1) rotate(-2deg)';this.style.boxShadow='0 8px 25px rgba(37,211,102,0.4)'" onmouseout="this.style.transform='scale(1) rotate(0deg)';this.style.boxShadow='0 6px 20px rgba(37,211,102,0.3)'">
+          <div style="font-size:2em;margin-bottom:5px;">📱</div>
+          <div style="font-size:0.8em;text-align:center;">واتساب</div>
+        </a>
+      </div>
+  </header>
+  
+  <!-- سلة الطلبات -->
+  <div id="cart" style="position:fixed;top:20px;right:20px;background:#fff;border-radius:15px;box-shadow:0 4px 20px rgba(0,0,0,0.15);padding:15px;min-width:250px;z-index:1000;border:2px solid #d32f2f;" onclick="toggleCartDetails()">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 style="margin:0;color:#d32f2f;font-size:1.1em;">🛒 سلة الطلبات</h3>
+      <span id="cart-count" style="background:#d32f2f;color:#fff;border-radius:50%;width:25px;height:25px;display:flex;align-items:center;justify-content:center;font-size:0.9em;font-weight:bold;">0</span>
+    </div>
+    <div id="cart-items" style="max-height:200px;overflow-y:auto;margin-bottom:10px;">
+      <div id="cart-empty" style="color:#999;text-align:center;font-size:0.9em;">السلة فارغة</div>
+    </div>
+    <button id="send-whatsapp" onclick="showOrderForm()" style="background:#25d366;color:#fff;font-size:1em;font-weight:bold;padding:8px 20px;border-radius:20px;border:none;cursor:pointer;box-shadow:0 2px 8px #25d36633;width:100%;display:none;">📱 إرسال الطلب</button>
+  </div>
+
+  <!-- نافذة تفاصيل السلة للهاتف -->
+  <div id="mobileCartModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:2001;align-items:center;justify-content:center;backdrop-filter:blur(5px);">
+    <div style="background:linear-gradient(135deg, #fff 0%, #f8f9fa 100%);border-radius:25px;padding:30px;max-width:380px;width:92%;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.3);border:2px solid #e9ecef;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;padding-bottom:15px;border-bottom:2px solid #e9ecef;">
+        <h2 style="margin:0;color:#d32f2f;font-size:1.5em;font-weight:bold;">🛒 سلة الطلبات</h2>
+        <button onclick="closeMobileCart()" style="background:#f8f9fa;border:2px solid #e9ecef;border-radius:50%;width:35px;height:35px;font-size:1.5em;cursor:pointer;color:#666;transition:all 0.3s ease;">×</button>
+      </div>
+      <div id="mobile-cart-items" style="margin-bottom:25px;max-height:50vh;overflow-y:auto;">
+        <div style="color:#999;text-align:center;font-size:1.1em;padding:20px;">السلة فارغة</div>
+      </div>
+      <button id="mobile-send-whatsapp" onclick="showOrderForm()" style="background:linear-gradient(135deg, #25d366 0%, #128c7e 100%);color:#fff;font-size:1.2em;font-weight:bold;padding:18px;border-radius:20px;border:none;cursor:pointer;width:100%;display:none;box-shadow:0 4px 15px rgba(37,211,102,0.3);transition:all 0.3s ease;">📱 إرسال الطلب</button>
+    </div>
+  </div>
+
+  <!-- نافذة نموذج الطلب -->
+  <div id="orderModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:2000;align-items:center;justify-content:center;backdrop-filter:blur(5px);">
+    <div style="background:linear-gradient(135deg, #fff 0%, #f8f9fa 100%);border-radius:25px;padding:30px;max-width:500px;width:90%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.3);border:2px solid #e9ecef;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;padding-bottom:15px;border-bottom:2px solid #e9ecef;">
+        <h2 style="margin:0;color:#d32f2f;font-size:1.5em;font-weight:bold;">📋 نموذج الطلب</h2>
+        <button onclick="closeOrderForm()" style="background:#f8f9fa;border:2px solid #e9ecef;border-radius:50%;width:35px;height:35px;font-size:1.5em;cursor:pointer;color:#666;transition:all 0.3s ease;">×</button>
+      </div>
+      
+      <form id="orderForm" onsubmit="submitOrder(event)">
+        <div style="margin-bottom:20px;">
+          <label style="display:block;margin-bottom:8px;color:#333;font-weight:bold;font-size:1.1em;">الاسم الكامل *</label>
+          <input type="text" id="fullName" required style="width:100%;padding:15px;border:2px solid #e9ecef;border-radius:12px;font-size:1.1em;box-sizing:border-box;transition:all 0.3s ease;background:#f8f9fa;">
+        </div>
+        
+        <div style="margin-bottom:20px;">
+          <label style="display:block;margin-bottom:8px;color:#333;font-weight:bold;font-size:1.1em;">
+            <span style="color:#25d366;margin-left:5px;">📱</span>
+            رقم الهاتف *
+          </label>
+          <div style="position:relative;display:flex;align-items:center;box-shadow:0 4px 15px rgba(37,211,102,0.1);border-radius:15px;overflow:hidden;transition:all 0.3s ease;" onmouseover="this.style.boxShadow='0 6px 20px rgba(37,211,102,0.2)'" onmouseout="this.style.boxShadow='0 4px 15px rgba(37,211,102,0.1)'">
+            <div style="background:linear-gradient(135deg, #25d366 0%, #128c7e 100%);color:#fff;padding:15px 20px;font-size:1.2em;font-weight:bold;border:2px solid #25d366;border-left:none;display:flex;align-items:center;justify-content:center;min-width:60px;">
+              📱
+            </div>
+            <input type="tel" id="phoneNumber" required placeholder="مثال: 0777 123 4567" style="width:100%;padding:15px 20px;border:2px solid #25d366;border-left:none;font-size:1.1em;box-sizing:border-box;transition:all 0.3s ease;background:#fff;font-family:'Cairo', Tahoma, Arial, sans-serif;outline:none;" onfocus="this.parentElement.style.boxShadow='0 8px 25px rgba(37,211,102,0.3)'" onblur="this.parentElement.style.boxShadow='0 4px 15px rgba(37,211,102,0.1)'">
+            <div style="position:absolute;right:15px;color:#25d366;font-size:1.1em;pointer-events:none;opacity:0.7;" id="phoneIcon">
+              ✓
+            </div>
+          </div>
+          <div style="margin-top:10px;font-size:0.9em;color:#666;text-align:center;background:linear-gradient(135deg, #f8f9fa 0%, #e8f5e8 100%);padding:12px;border-radius:10px;border:1px solid #d4edda;box-shadow:0 2px 8px rgba(37,211,102,0.1);">
+            💡 <strong>نصيحة:</strong> تأكد من كتابة رقم الهاتف العراقي بشكل صحيح (مثال: 0777 123 4567)
+          </div>
+        </div>
+        
+        <div style="margin-bottom:20px;">
+          <label style="display:block;margin-bottom:8px;color:#333;font-weight:bold;font-size:1.1em;">العنوان *</label>
+          <textarea id="address" required style="width:100%;padding:15px;border:2px solid #e9ecef;border-radius:12px;font-size:1.1em;box-sizing:border-box;height:80px;resize:vertical;transition:all 0.3s ease;background:#f8f9fa;"></textarea>
+        </div>
+        
+        <div style="margin-bottom:20px;">
+          <label style="display:block;margin-bottom:8px;color:#333;font-weight:bold;font-size:1.1em;">ملاحظات</label>
+          <textarea id="notes" style="width:100%;padding:15px;border:2px solid #e9ecef;border-radius:12px;font-size:1.1em;box-sizing:border-box;height:80px;resize:vertical;transition:all 0.3s ease;background:#f8f9fa;" placeholder="أي ملاحظات إضافية..."></textarea>
+        </div>
+        
+        <div style="margin-bottom:25px;">
+          <label style="display:block;margin-bottom:8px;color:#333;font-weight:bold;font-size:1.1em;">اختيار الفرع *</label>
+          <select id="branch" required style="width:100%;padding:15px;border:2px solid #e9ecef;border-radius:12px;font-size:1.1em;box-sizing:border-box;transition:all 0.3s ease;background:#f8f9fa;">
+            <option value="">اختر الفرع</option>
+            <option value="9647779395304">البياع - 07779395304</option>
+            <option value="9647774777192">ثاني كراده - 07774777192</option>
+          </select>
+        </div>
+        
+        <div style="display:flex;gap:15px;">
+          <button type="button" onclick="closeOrderForm()" style="flex:1;background:linear-gradient(135deg, #6c757d 0%, #495057 100%);color:#fff;font-size:1.1em;font-weight:bold;padding:15px;border-radius:15px;border:none;cursor:pointer;box-shadow:0 4px 15px rgba(108,117,125,0.3);transition:all 0.3s ease;">إلغاء</button>
+          <button type="submit" style="flex:1;background:linear-gradient(135deg, #25d366 0%, #128c7e 100%);color:#fff;font-size:1.1em;font-weight:bold;padding:15px;border-radius:15px;border:none;cursor:pointer;box-shadow:0 4px 15px rgba(37,211,102,0.3);transition:all 0.3s ease;">📱 إرسال الطلب</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="menu">
+    <!-- الأطباق الرئيسية -->
+    <div class="section">
+      <div class="section-title">الأطباق الرئيسية</div>
+      <!-- مربع صغير منفصل على اليسار مع زر زائد -->
+      <div style="display:flex;justify-content:flex-start;">
+        <div style="background:#ffe066;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/Kz6Q1yVW/Chat-GPT-Image-Jul-28-2025-04-53-48-AM.png" alt="جيز بركر صغير" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">جيز بركر</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">شريحه لحم 120 غنم مع جبن، بطاطا، خس، بصل، طماطم، صلصه باربكيو</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#d32f2f;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #d32f2f22;">3500</span>
+          <button onclick="addToOrder('جيز بركر')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <!-- طبق دبايلو بركر الجديد -->
+        <div style="background:#ffe066;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/yFgWyYfp/61726989-3fb0-4d08-bd2d-3a752442c28a.png" alt="دبايلو بركر" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">دبايلو بركر</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">ريحه لحم 120 غنم مع جبن، بطاطا، خس، بصل، طماطم، صلصه باربكيو</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#d32f2f;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #d32f2f22;">4000</span>
+          <button onclick="addToOrder('دبايلو بركر')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <!-- طبق مشوم بركر الجديد -->
+        <div style="background:#ffe066;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/qfMHgRD/Chat-GPT-Image-Jul-25-2025-03-50-04-AM.png" alt="مشوم بركر" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">مشوم بركر</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">ريحه لحم 120 غنم مع جبن، بطاطا، خس، بصل، طماطم، صلصه باربكيو</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#d32f2f;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #d32f2f22;">4000</span>
+          <button onclick="addToOrder('مشوم بركر')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#ffe066;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/C5pVLHSz/Chat-GPT-Image-Jul-25-2025-03-54-31-AM.png" alt="اوجي بركر" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">اوجي بركر</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">ريحه لحم 120 غنم مع جبن، بطاطا، خس، بصل، طماطم، صلصه باربكيو</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#d32f2f;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #d32f2f22;">3000</span>
+          <button onclick="addToOrder('اوجي بركر')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#ffe066;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/d0PXmPfD/Chat-GPT-Image-Jul-23-2025-07-18-33-PM.png" alt="ريزو اعشاب" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">ريزو اعشاب</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">طبق غني بالنكه يتكون  من ارز مبهر بالتوابل  الخاصه.يظهى مع لمسه من البابريكا  والكركم ليمنحه لونا ذهبيا شهيا ,ويقدم مع قطع دجاج  مقرمشه او مشويه</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#d32f2f;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #d32f2f22;">4000</span>
+          <button onclick="addToOrder('ريزو اعشاب')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#ffe066;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/d4zzBDVj/Chat-GPT-Image-Aug-2-2025-07-39-15-PM.png" alt="زنكر" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">زنكر</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">صدر دجاج طري ومتبل بتوابل خاصة سبايسي ، يُغلف ذهبية مقرمشة يُقدّم داخل خبز برجر طري، مع خس طازج، وخيار، وشريحة جبن مذابة، ومغطى بصوص زنكر</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#d32f2f;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #d32f2f22;">3500</span>
+          <button onclick="addToOrder('زنكر')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#ffe066;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/BHrChvHj/Chat-GPT-Image-Aug-2-2025-07-45-19-PM.png" alt="ام جي جكن" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">ام جي جكن</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">صدر دجاج طري ومتبل بتوابل خاصة ، يُغلف ذهبية مقرمشة يُقدّم داخل خبز برجر طري، مع خس طازج وخيار وشريحة جبن مذابة، ومغطى بصوص MJ</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#d32f2f;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #d32f2f22;">3500</span>
+          <button onclick="addToOrder('ام جي جكن')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#ffe066;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/7xZWWTY1/Chat-GPT-Image-Jul-31-2025-09-59-52-PM.png" alt="هوت دوك" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">هوت دوك</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">سحق دجاج عالي الجوده يشوي او يبخر  حتى النضج  داخل خبز طري وطازج  يغطى بصوص الخاص ونكه سريعه متزوانه</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#d32f2f;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #d32f2f22;">3000</span>
+          <button onclick="addToOrder('هوت دوك')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+
+        <div style="width:2px;height:120px;background:linear-gradient(to bottom,#d32f2f 60%,#fff 100%);margin:0 18px 0 0;align-self:center;"></div>
+      </div>
+      <!-- طبق تكساس بركر وترافل بركر وفليم بركر في صف واحد -->
+      <div style="display:flex;justify-content:flex-start;margin-top:30px;">
+        <div style="background:#222;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/7dGgmwzK/Chat-GPT-Image-Jul-28-2025-05-08-50-AM.png" alt="تكساس بركر" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">تكساس بركر</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">شرحه لحم غنم مشوي على الهب ,بطاطا,خس ,بصل. طماطم , صلصله باربكيو الخاصه</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#d32f2f;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #d32f2f22;">5000</span>
+          <button onclick="addToOrder('تكساس بركر')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#222;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/Q75S5hLb/Chat-GPT-Image-Jul-28-2025-05-19-43-AM.png" alt="ترافل بركر" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">ترافل بركر</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">شرحه لحم غنم مشوي على الهب ,بطاطا,خس ,بصل. طماطم , صلصله باربكيو الخاصه</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#d32f2f;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #d32f2f22;">5000</span>
+          <button onclick="addToOrder('ترافل بركر')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#222;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/jP3hh6bF/Chat-GPT-Image-Jul-29-2025-04-32-24-AM.png" alt="فليم بركر" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">فليم بركر</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">شرحه لحم غنم مشوي على الهب ,بطاطا,خس ,بصل. طماطم , صلصله باربكيو الخاصه</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#d32f2f;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #d32f2f22;">5000</span>
+          <button onclick="addToOrder('فليم بركر')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#000;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/XrQ8BmyM/Chat-GPT-Image-Aug-1-2025-04-24-42-PM.png" alt="ريزو مدخن" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">ريزو مدخن</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">ريزو مدخن مع صلصة خاصة</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#d32f2f;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #d32f2f22;">4000</span>
+          <button onclick="addToOrder('ريزو مدخن')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#000;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/xSbBwR2M/Chat-GPT-Image-Jul-31-2025-10-12-56-PM.png" alt="ريزو ام جي" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">ريزو ام جي</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">ريزو ام جي مع صلصة خاصة</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#d32f2f;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #d32f2f22;">4000</span>
+          <button onclick="addToOrder('ريزو ام جي')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#000;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/x87TnMXv/Chat-GPT-Image-Aug-2-2025-06-31-08-AM.png" alt="كرسبي دجاج" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">كرسبي دجاج</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">فقط دجاج مقرمش</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#d32f2f;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #d32f2f22;">6000</span>
+          <button onclick="addToOrder('كرسبي دجاج')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#000;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/N6XpTMTm/Chat-GPT-Image-Aug-2-2025-07-26-45-PM.png" alt="جكن بركر" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">جكن بركر</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">بركر دجاج شهي</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#d32f2f;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #d32f2f22;">3000</span>
+          <button onclick="addToOrder('جكن بركر')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#000;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/Txp4dWpJ/Chat-GPT-Image-Jul-29-2025-04-35-18-AM.png" alt="سوبريم بركر" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">سوبريم بركر</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">شرحه لحم غنم مشوي على الهب ,بطاطا,خس ,بصل. طماطم , صلصله باربكيو الخاصه</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#d32f2f;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #d32f2f22;">6000</span>
+          <button onclick="addToOrder('سوبريم بركر')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+      </div>
+      <!-- سلة الطلبات -->
+      <!-- طبق ام جي بركر في الأسفل -->
+      <div style="display:flex;justify-content:flex-start;margin-top:30px;">
+        <div style="background:#43a047;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/gbCzQZRf/Chat-GPT-Image-Jul-29-2025-09-25-32-PM.png" alt="ام جي بركر" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">ام جي بركر</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">شريحه الحم 130 غنم مع شريحه جبن من مذابه , بطاطا,خس,بصل, طماطم ,صلصه باربكيو الخاصه مغلف بالكامل  في حزمه واحده  لحفظ التجربه المميزه خلي هذا الوصف</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#d32f2f;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #d32f2f22;">6000</span>
+          <button onclick="addToOrder('ام جي بركر')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#43a047;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/kVXHtQB7/Chat-GPT-Image-Jul-29-2025-09-43-58-PM.png" alt="لافا بركر" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">لافا بركر</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">شريحه الحم 130 غنم مع شريحه جبن من مذابه , بطاطا,خس,بصل, طماطم ,صلصه باربكيو الخاصه مغلف بالكامل  في حزمه واحده  لحفظ التجربه المميزه خلي هذا الوصف</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#d32f2f;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #d32f2f22;">4000</span>
+          <button onclick="addToOrder('لافا بركر')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#43a047;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/mMSzqC0/Chat-GPT-Image-Jul-29-2025-10-00-08-PM.png" alt="دبل بركر" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">دبل بركر</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">شريحتان من اللحم 240 غم ، مع شريحتا الجبن المذاب بطاطا خس, بصل, طماطم صلصة باربيكيو الخاصة</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#d32f2f;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #d32f2f22;">7000</span>
+          <button onclick="addToOrder('دبل بركر')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#43a047;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/HDxvB0FF/Chat-GPT-Image-Jul-29-2025-10-14-40-PM.png" alt="تريل بركر" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">تريل بركر</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">ثلاث شرائح من اللحم 360 غم. مع ثلالث شرائح من الجبن المذاب بطاطا خس, بصل, طماطم صلصة باربيكيو الخاصة</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#d32f2f;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #d32f2f22;">9000</span>
+          <button onclick="addToOrder('تريل بركر')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+      </div>
+
+    </div>
+    
+    <!-- مقبلات خفيفة -->
+    <div class="section">
+      <div class="section-title" style="color:#ffc107;border-right-color:#ffc107;">مقبلات خفيفة</div>
+      <div style="display:flex;justify-content:flex-start;">
+        <div style="background:#ffe066;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/rKq9R65c/3968518.jpg" alt="كيرلي" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">كيرلي</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">مقبلات خفيفة شهية</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#ffc107;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #ffc10722;">3500</span>
+          <button onclick="addToOrder('كيرلي')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#ffe066;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/fYHLjCdB/27356f305eaabbd51f6e6a95af31156d.jpg" alt="طبق فنكر بالجبن" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">طبق فنكر بالجبن</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">مقبلات خفيفة شهية</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#ffc107;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #ffc10722;">2500</span>
+          <button onclick="addToOrder('طبق فنكر بالجبن')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#ffe066;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/YB3SGnjQ/Boiler-Room-Box638826539734337564.jpg" alt="طبق فنكر بلصلصة" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">طبق فنكر بلصلصة</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">مقبلات خفيفة شهية</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#ffc107;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #ffc10722;">2500</span>
+          <button onclick="addToOrder('طبق فنكر بلصلصة')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#ffe066;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/qLQ9DXhf/Chat-GPT-Image-Aug-2-2025-09-35-08-PM.png" alt="فنكر" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">فنكر</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">مقبلات خفيفة شهية</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#ffc107;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #ffc10722;">1000</span>
+          <button onclick="addToOrder('فنكر')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#ffe066;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/CKGnzKMD/hot-golden-brown-potato-wedges-isolated-transparent-png.png" alt="وجز بطاطا" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">وجز بطاطا</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">مقبلات خفيفة شهية</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#ffc107;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #ffc10722;">3500</span>
+          <button onclick="addToOrder('وجز بطاطا')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#ffe066;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/4RHgsmyD/onion-ring-fried-ring-fried-onion-ring-onion-ring-transparent-background-onion-ring-without-backgrou.webp" alt="حلقات بصل" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">حلقات بصل</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">مقبلات خفيفة شهية</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#ffc107;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #ffc10722;">2500</span>
+          <button onclick="addToOrder('حلقات بصل')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#ffe066;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/vWCtMPX/tasty-flying-fried-chicken-isolated-250nw-2499227103.webp" alt="قطعة ستبربس" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">قطعة ستبربس</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">مقبلات خفيفة شهية</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#ffc107;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #ffc10722;">1500</span>
+          <button onclick="addToOrder('قطعة ستبربس')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#ffe066;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/9k4JHj30/250px-Mc-Donalds-Chicken-Mc-Nuggets.jpg" alt="ناكتس دجاج" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">ناكتس دجاج</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">مقبلات خفيفة شهية</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#ffc107;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #ffc10722;">3500</span>
+          <button onclick="addToOrder('ناكتس دجاج')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- المشروبات -->
+    <div class="section">
+      <div class="section-title" style="color:#2196f3;border-right-color:#2196f3;">المشروبات</div>
+      <div style="display:flex;justify-content:flex-start;">
+        <div style="background:#e3f2fd;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/1JprndTg/ar-fanta-prod-fanta-orange-750x750.webp" alt="فانتا" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">فانتا</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">مشروب غازي منعش</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#2196f3;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #2196f322;">500</span>
+          <button onclick="addToOrder('فانتا')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#e3f2fd;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/4LzZQ3L/coca-cola-original-taste-can.webp" alt="كولا" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">كولا</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">مشروب غازي منعش</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#2196f3;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #2196f322;">500</span>
+          <button onclick="addToOrder('كولا')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#e3f2fd;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/7xLRPGh9/download-1.jpg" alt="سبرايت" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">سبرايت</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">مشروب غازي منعش</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#2196f3;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #2196f322;">500</span>
+          <button onclick="addToOrder('سبرايت')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#e3f2fd;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/8g0Xn905/images.jpg" alt="كولا دايت" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">كولا دايت</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">مشروب غازي منعش</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#2196f3;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #2196f322;">500</span>
+          <button onclick="addToOrder('كولا دايت')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#e3f2fd;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/60z7mbgT/Chat-GPT-Image-Aug-2-2025-09-57-26-PM.png" alt="ببسي مكينة" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">ببسي مكينة</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">مشروب غازي منعش</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#2196f3;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #2196f322;">1000</span>
+          <button onclick="addToOrder('ببسي مكينة')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- صلصات -->
+    <div class="section">
+      <div class="section-title" style="color:#4caf50;border-right-color:#4caf50;">صلصات</div>
+      <div style="display:flex;justify-content:flex-start;">
+        <div style="background:#e8f5e8;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/Pzz03bMX/Screenshot-2025-08-02-220105.png" alt="HONEY MUSTARD" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">HONEY MUSTARD</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">صلصة شهية</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#4caf50;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #4caf5022;">500</span>
+          <button onclick="addToOrder('HONEY MUSTARD')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#e8f5e8;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/gM9pf4bR/Screenshot-2025-08-02-220208.png" alt="BBQ" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">BBQ</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">صلصة شهية</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#4caf50;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #4caf5022;">500</span>
+          <button onclick="addToOrder('BBQ')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#e8f5e8;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/ZpZ3fmCD/Screenshot-2025-08-02-220335.png" alt="BUFFALO" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">BUFFALO</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">صلصة شهية</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#4caf50;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #4caf5022;">500</span>
+          <button onclick="addToOrder('BUFFALO')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#e8f5e8;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/7NNKcJKt/Screenshot-2025-08-02-220457.png" alt="RANCH" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">RANCH</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">صلصة شهية</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#4caf50;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #4caf5022;">500</span>
+          <button onclick="addToOrder('RANCH')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+        <div style="background:#e8f5e8;border-radius:16px;box-shadow:0 1px 6px #d32f2f22;width:120px;padding:10px 7px 10px 7px;display:flex;flex-direction:column;align-items:center;border:1.5px solid #f3e0e0;margin-left:10px;position:relative;">
+          <img src="https://i.ibb.co/v69spXKj/Screenshot-2025-08-02-220626.png" alt="MJ SAUCE" style="width:60px;height:60px;object-fit:cover;border-radius:10px;margin-bottom:6px;">
+          <div style="font-size:0.95em;font-weight:bold;margin-bottom:3px;color:#d32f2f;text-align:center;">MJ SAUCE</div>
+          <div style="color:#7c6f57;font-size:0.8em;margin-bottom:4px;text-align:center;">صلصة شهية</div>
+          <span style="color:#fff;font-weight:bold;font-size:0.95em;background:#4caf50;border-radius:7px;padding:2px 10px;box-shadow:0 1px 4px #4caf5022;">500</span>
+          <button onclick="addToOrder('MJ SAUCE')" style="position:absolute;top:7px;left:7px;background:#d32f2f;color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:1.2em;cursor:pointer;box-shadow:0 1px 4px #d32f2f22;transition:background 0.2s;">+</button>
+        </div>
+      </div>
+    </div>
+      <script>
+        let cart = [];
+        
+        function addToOrder(dish) {
+          if(dish && dish.trim() !== '') {
+            const cleanDish = dish.trim();
+            
+            cart.push(cleanDish);
+            console.log('تم إضافة:', cleanDish);
+            console.log('السلة الآن تحتوي على:', cart);
+            console.log('عدد الأطباق في السلة:', cart.length);
+            updateCart();
+          } else {
+            console.error('خطأ: اسم الطبق فارغ أو غير صحيح');
+          }
+        }
+        
+        function updateCart() {
+          const cartItems = document.getElementById('cart-items');
+          const cartCount = document.getElementById('cart-count');
+          const cartEmpty = document.getElementById('cart-empty');
+          const sendButton = document.getElementById('send-whatsapp');
+          const mobileCartItems = document.getElementById('mobile-cart-items');
+          const mobileSendButton = document.getElementById('mobile-send-whatsapp');
+          
+          // السماح بتكرار الأطباق
+          
+          cartCount.textContent = cart.length;
+          console.log('تحديث السلة - عدد الأطباق:', cart.length, 'المحتوى:', cart);
+          
+          if (cart.length === 0) {
+            cartEmpty.style.display = 'block';
+            sendButton.style.display = 'none';
+            mobileSendButton.style.display = 'none';
+            cartItems.innerHTML = '<div id="cart-empty" style="color:#999;text-align:center;font-size:0.9em;">السلة فارغة</div>';
+            mobileCartItems.innerHTML = '<div style="color:#999;text-align:center;font-size:1.1em;padding:30px;background:#f8f9fa;border-radius:15px;border:2px dashed #dee2e6;"><div style="font-size:2em;margin-bottom:10px;">🛒</div>السلة فارغة<br><small style="color:#6c757d;">اضغط على + لإضافة أطباق</small></div>';
+          } else {
+            cartEmpty.style.display = 'none';
+            sendButton.style.display = 'block';
+            mobileSendButton.style.display = 'block';
+            
+            // إنشاء HTML string بسيط للسلة العادية
+            let htmlContent = '';
+            for (let i = 0; i < cart.length; i++) {
+              htmlContent += `
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #eee;">
+                  <span style="font-size:0.9em;color:#333;">${cart[i]}</span>
+                  <button onclick="removeFromCart(${i})" style="background:#ff4444;color:#fff;border:none;border-radius:50%;width:20px;height:20px;font-size:0.8em;cursor:pointer;">×</button>
+                </div>
+              `;
+            }
+            cartItems.innerHTML = htmlContent;
+            
+            // إنشاء HTML string للسلة في الهاتف
+            let mobileHtmlContent = '';
+            for (let i = 0; i < cart.length; i++) {
+              mobileHtmlContent += `
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 15px;margin-bottom:8px;background:#f8f9fa;border-radius:12px;border:1px solid #e9ecef;transition:all 0.3s ease;">
+                  <span style="font-size:1.1em;color:#333;font-weight:500;flex:1;margin-right:10px;">${cart[i]}</span>
+                  <button onclick="removeFromCart(${i})" style="background:linear-gradient(135deg, #ff4444 0%, #cc0000 100%);color:#fff;border:none;border-radius:50%;width:28px;height:28px;font-size:1.1em;cursor:pointer;box-shadow:0 2px 8px rgba(255,68,68,0.3);transition:all 0.3s ease;">×</button>
+                </div>
+              `;
+            }
+            mobileCartItems.innerHTML = mobileHtmlContent;
+          }
+        }
+        
+        function removeFromCart(index) {
+          // حذف الطبق بالكامل من السلة
+          if(index >= 0 && index < cart.length) {
+            const removedItem = cart[index];
+            cart.splice(index, 1);
+            console.log('تم حذف:', removedItem, 'السلة الآن تحتوي على:', cart);
+            updateCart();
+          }
+        }
+        
+        function showOrderForm() {
+          console.log('تم الضغط على إرسال الطلب');
+          console.log('عدد الأطباق في السلة:', cart.length);
+          console.log('محتوى السلة:', cart);
+          
+          if(cart.length === 0) {
+            alert('يرجى اختيار طبق واحد على الأقل قبل الإرسال.');
+            return;
+          }
+          
+          // إغلاق نافذة السلة أولاً إذا كانت مفتوحة
+          const mobileCartModal = document.getElementById('mobileCartModal');
+          if (mobileCartModal && mobileCartModal.style.display === 'flex') {
+            mobileCartModal.style.display = 'none';
+          }
+          
+          const modal = document.getElementById('orderModal');
+          if(modal) {
+            modal.style.display = 'flex';
+            console.log('تم فتح نموذج الطلب');
+            
+            // تمرير التركيز إلى أول حقل
+            setTimeout(() => {
+              const firstInput = document.getElementById('fullName');
+              if (firstInput) {
+                firstInput.focus();
+              }
+            }, 100);
+          } else {
+            console.error('لم يتم العثور على نموذج الطلب');
+            alert('حدث خطأ في فتح نموذج الطلب. يرجى المحاولة مرة أخرى.');
+          }
+        }
+        
+        function closeOrderForm() {
+          const modal = document.getElementById('orderModal');
+          if (modal) {
+            modal.style.display = 'none';
+            document.getElementById('orderForm').reset();
+            console.log('تم إغلاق نموذج الطلب');
+          }
+        }
+        
+        function submitOrder(event) {
+          event.preventDefault();
+          
+          // فحص السلة قبل الإرسال
+          if(cart.length === 0) {
+            alert('السلة فارغة! يرجى اختيار طبق واحد على الأقل.');
+            return;
+          }
+          
+          const fullName = document.getElementById('fullName').value;
+          const phoneNumber = document.getElementById('phoneNumber').value;
+          const address = document.getElementById('address').value;
+          const notes = document.getElementById('notes').value;
+          const branch = document.getElementById('branch').value;
+          const branchSelect = document.getElementById('branch');
+          const branchName = branchSelect.options[branchSelect.selectedIndex].text;
+          
+          // تم نقل بناء النص إلى cleanOrderText
+          
+          var phone = branch; // استخدام رقم الفرع المختار
+          // إزالة أي علامات + أو مسافات من الرقم
+          phone = phone.replace(/[+\s]/g, '');
+          
+          // التأكد من أن الرقم يبدأ بـ 964
+          if (!phone.startsWith('964')) {
+            phone = '964' + phone.replace(/^0+/, '');
+          }
+          
+          console.log('رقم الهاتف النهائي:', phone);
+          console.log('عدد الأطباق في الطلب:', cart.length);
+          console.log('محتوى السلة:', cart);
+          
+          // بناء النص بطريقة بسيطة
+          let messageParts = [];
+          
+          messageParts.push('🍔 *طلب جديد من الموقع* 🍔');
+          messageParts.push('');
+          messageParts.push('👤 *معلومات العميل:*');
+          messageParts.push('الاسم: ' + fullName);
+          messageParts.push('الهاتف: ' + phoneNumber);
+          messageParts.push('العنوان: ' + address);
+          
+          if(notes && notes.trim() !== '') {
+            messageParts.push('ملاحظات: ' + notes);
+          }
+          
+          messageParts.push('🏪 الفرع: ' + branchName);
+          messageParts.push('');
+          messageParts.push('🛒 *الطلبات:*');
+          
+          // إضافة الطلبات مع حساب الكمية
+          let dishCounts = {};
+          cart.forEach(dish => {
+            dishCounts[dish] = (dishCounts[dish] || 0) + 1;
+          });
+          
+          let dishIndex = 1;
+          for(let dish in dishCounts) {
+            if(dishCounts[dish] === 1) {
+              messageParts.push(dishIndex + '. ' + dish);
+            } else {
+              messageParts.push(dishIndex + '. ' + dish + ' (×' + dishCounts[dish] + ')');
+            }
+            dishIndex++;
+          }
+          
+          messageParts.push('');
+          messageParts.push('📊 *إجمالي عدد الأطباق:* ' + cart.length);
+          messageParts.push('⏰ *وقت الطلب:* ' + new Date().toLocaleString('ar-EG'));
+          
+          let cleanOrderText = messageParts.join('%0A');
+          
+          console.log('أجزاء الرسالة:', messageParts);
+          console.log('نص الطلب النظيف:', cleanOrderText);
+          console.log('طول النص النظيف:', cleanOrderText.length);
+          
+          // ترميز النص للرابط
+          const encodedText = encodeURIComponent(cleanOrderText);
+          var url = 'https://wa.me/' + phone + '?text=' + encodedText;
+          console.log('رابط واتساب:', url);
+          window.open(url, '_blank');
+          
+          // إفراغ السلة وإغلاق النافذة
+          console.log('تم إرسال الطلب بنجاح!');
+          cart = [];
+          updateCart();
+          closeOrderForm();
+        }
+        
+        // دوال جديدة للتعامل مع السلة في الهاتف
+        function toggleCartDetails() {
+          // التحقق من حجم الشاشة
+          if (window.innerWidth <= 600) {
+            // في الهاتف، إظهار نافذة السلة
+            document.getElementById('mobileCartModal').style.display = 'flex';
+          }
+          // في الكمبيوتر، لا تفعل شيئاً (السلة مفتوحة دائماً)
+        }
+        
+        function closeMobileCart() {
+          const modal = document.getElementById('mobileCartModal');
+          if (modal) {
+            modal.style.display = 'none';
+            console.log('تم إغلاق نافذة السلة');
+          }
+        }
+        
+        // إغلاق النافذة عند الضغط خارجها
+        document.getElementById('orderModal').addEventListener('click', function(e) {
+          if (e.target === this) {
+            closeOrderForm();
+          }
+        });
+        
+        // إغلاق نافذة السلة عند الضغط خارجها
+        document.getElementById('mobileCartModal').addEventListener('click', function(e) {
+          if (e.target === this) {
+            closeMobileCart();
+          }
+        });
+        
+        // تحسينات حقل الهاتف
+        document.addEventListener('DOMContentLoaded', function() {
+          const phoneInput = document.getElementById('phoneNumber');
+          const phoneIcon = document.getElementById('phoneIcon');
+          
+          if (phoneInput && phoneIcon) {
+            // تنسيق تلقائي لرقم الهاتف
+            phoneInput.addEventListener('input', function(e) {
+              let value = e.target.value.replace(/\D/g, '');
+              
+              // تنسيق رقم الهاتف العراقي
+              if (value.length > 0) {
+                if (value.startsWith('964')) {
+                  value = value.substring(3);
+                }
+                if (value.startsWith('0')) {
+                  value = value.substring(1);
+                }
+                
+                // إضافة مسافات للقراءة
+                if (value.length >= 3) {
+                  value = value.substring(0, 3) + ' ' + value.substring(3);
+                }
+                if (value.length >= 7) {
+                  value = value.substring(0, 7) + ' ' + value.substring(7);
+                }
+                if (value.length >= 11) {
+                  value = value.substring(0, 11) + ' ' + value.substring(11);
+                }
+              }
+              
+              e.target.value = value;
+              
+              // إظهار/إخفاء علامة الصح
+              if (value.replace(/\s/g, '').length >= 10) {
+                phoneIcon.style.opacity = '1';
+                phoneIcon.style.color = '#25d366';
+                phoneIcon.innerHTML = '✓';
+              } else if (value.replace(/\s/g, '').length >= 7) {
+                phoneIcon.style.opacity = '0.7';
+                phoneIcon.style.color = '#ffc107';
+                phoneIcon.innerHTML = '⚠';
+              } else {
+                phoneIcon.style.opacity = '0.3';
+                phoneIcon.style.color = '#6c757d';
+                phoneIcon.innerHTML = '📱';
+              }
+            });
+            
+            // تحسين التركيز
+            phoneInput.addEventListener('focus', function() {
+              this.parentElement.style.transform = 'scale(1.02)';
+            });
+            
+            phoneInput.addEventListener('blur', function() {
+              this.parentElement.style.transform = 'scale(1)';
+            });
+          }
+        });
+      </script>
+    </div>
+  </div>
+</body>
+</html> 
